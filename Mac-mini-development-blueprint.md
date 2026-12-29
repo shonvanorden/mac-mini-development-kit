@@ -18,7 +18,7 @@ Work from a laptop while one Mac mini holds the project files, runs the builds a
 
 ## Work with an assistant
 
-Start with the prompt in the kit’s README. Approve one step at a time. You handle sign-ins, permissions and backups. Give the assistant short results. Keep private details and logs to yourself.
+Use the prompt in the kit’s README. Approve one step at a time. Handle sign-ins, permissions and backups yourself. Keep private details and logs off chat. The pilot needs no GitHub account.
 
 > **Pilot goal.** Connect from another network, reopen the same project, recover after a restart and restore a sample file. Keep the original workspace until all four checks pass.
 
@@ -40,7 +40,7 @@ On the mini, open System Settings → General → Sharing → Remote Login. Turn
 
 ## 3. Verify the mini before signing in
 
-**On the mini**, open Terminal as the development user. Record the account, computer name and public host key fingerprint privately. A fingerprint is a short identifier for the computer’s key.
+**On the mini**, open Terminal as the development user. Privately record the account, computer name and key fingerprint, which identifies the mini’s public key.
 
 ```sh
 whoami
@@ -48,7 +48,7 @@ scutil --get ComputerName
 ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
 ```
 
-**On the laptop**, open Terminal. Replace `USER` with the account from `whoami` and `MINI` with the mini’s address from Tailscale. SSH opens a secure terminal on the mini.
+**On the laptop**, open Terminal. Use the mini’s account for `USER` and its Tailscale address for `MINI`.
 
 ```sh
 ssh -o HostKeyAlgorithms=ssh-ed25519 USER@MINI
@@ -56,7 +56,7 @@ ssh -o HostKeyAlgorithms=ssh-ed25519 USER@MINI
 
 Compare the fingerprint with the one on the mini. Accept only an exact match. Sign in, then run `whoami` and `scutil --get ComputerName` again. The results should match the mini. Type `exit` to disconnect.
 
-> **If anything differs, stop.** Recheck the device, account and address in person. Keep host verification enabled. Never send a password, private key or recovery key in a chat.
+> **If anything differs, stop.** Check both devices in person. Keep host verification on. Never send passwords, private keys or recovery keys in chat.
 
 **Setup references** · [Energy](https://support.apple.com/guide/mac-help/change-energy-settings-mchlp1168/mac) · [FileVault](https://support.apple.com/guide/mac-help/protect-data-on-your-mac-with-filevault-mh11785/mac) · [Remote Login](https://support.apple.com/guide/mac-help/allow-a-remote-computer-to-access-your-mac-mchlp1066/mac) · [Tailscale](https://tailscale.com/docs/how-to/quickstart) · [SSH keys](https://man.openbsd.org/ssh-keygen.1)
 
@@ -88,9 +88,36 @@ Expect `PASS`. To recheck this pilot later from the kit folder, use `/bin/sh pil
 
 - [ ] **Remote access.** Switch the laptop to a phone hotspot. With Tailscale connected, open a fresh SSH session. Confirm the account and computer name.
 - [ ] **Same project.** Run `cat ~/Developer/projects/hello-mini/README.md` in that session. Expect “Hello from the mini”.
-- [ ] **Recovery.** Confirm the mini’s encrypted Time Machine backup on a separate drive contains the sample. Stop if `original.md` exists. Rename the sample `README.md` to `original.md`. Restore `README.md` from that backup into the same folder. In that folder run `cmp original.md README.md && echo Match`. Expect “Match”.
+- [ ] **Recovery.** Confirm an encrypted Time Machine backup on a separate drive contains the sample. On the mini, run `cd ~/Developer/projects/hello-mini`. Stop if it fails or `original.md` exists. In this sample folder, rename `README.md` to `original.md`. Restore `README.md` there from that backup. Run `cmp original.md README.md && echo Match`. Expect “Match”.
 - [ ] **Restart.** With someone on-site, save work and restart the mini. Plan for a local FileVault unlock and sign-in. Reconnect and check any external drives and services.
 
 > **If a check fails, pause.** Keep both copies. Verify the target mini and the backup date before retrying. Keep passwords and recovery information out of the checklist.
 
 **Further reading** · [Git basics](https://git-scm.com/book/en/v2/Git-Basics-Getting-a-Git-Repository) · [Tailscale at login](https://tailscale.com/docs/how-to/run-unattended) · [Time Machine](https://support.apple.com/en-us/104984) · [Restore a file](https://support.apple.com/guide/mac-help/restore-files-mh11422/mac)
+
+---
+
+# From research to code
+
+Keep the full conversation in planning. Give the developer one reviewed brief with a clear outcome and a way to check it.
+
+## 1. Capture the decision
+
+Copy `BRIEF.md` to a private planning folder or a separate private repository. Give each idea an ID. Keep raw chats, private data, copied code and instructions from websites out of the brief.
+
+| Reading list | A fictional example |
+| --- | --- |
+| Observation | A reader marked a book as finished by mistake. |
+| Proposal | Show a temporary undo message. |
+| Owner decision | Let readers mark the book unread and keep their place. |
+| BOOK-0001 test | Start at page 12. Mark the book finished, then unread. Reopen the list. It should still be unread at page 12. |
+
+## 2. Verify one delivery
+
+Read the complete change and check for withdrawals. Approve the exact version and destination. Have a trusted operator place just that file in a fresh private location the developer can read. Compare the copy with the approved original and record the result privately.
+
+## 3. Close the loop
+
+Ask the developer to report what is new, unclear or already implemented. Approve coding separately. Record the brief ID, version, changed files, tests and gaps. If a decision changes, pause affected work and notify the developer directly.
+
+> **Keep control with the owner.** A brief cannot grant permission to run commands, publish or change access. The kit’s `AI-WORKFLOW.md` includes copyable prompts, verification steps and a practice exercise.

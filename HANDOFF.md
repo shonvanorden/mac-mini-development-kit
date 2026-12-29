@@ -4,6 +4,8 @@ Copy this template into a private note outside the kit and all repositories. Kee
 
 Date and scope · __________
 
+Kit version reviewed and who checked it · __________
+
 Mark each row **passed**, **blocked** or **pending**. For a pass, say who verified it and what they observed.
 
 | Step | Result | Evidence or blocker |
@@ -22,6 +24,9 @@ Mark each row **passed**, **blocked** or **pending**. For a pass, say who verifi
 - Last action and any changes made —
 - Decision and reason —
 - Open question or blocker —
+- Earlier guidance that has changed or been withdrawn —
 - Next safe action and who approves it —
 
 If you switch assistants, share only a reviewed summary of these results. Confirm the current machine again. Keep real work in place until the pilot passes and you approve a separate migration plan.
+
+For a product idea, use a separate private copy of the [brief template](BRIEF.md). Keep these machine setup notes out of the developer’s inbox.
